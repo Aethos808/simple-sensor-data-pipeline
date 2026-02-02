@@ -1,0 +1,22 @@
+.idea/
+
+# Node dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Env files
+.env
+.env.*
+
+# Build / coverage output (if/when added)
+dist/
+build/
+coverage/
+
+# OS junk
+.DS_Store
