@@ -1,5 +1,5 @@
 //example for data from csv file
-type RawLidarReading = {
+export type RawLidarReading = {
     // Timestamp from sensor (inconsistent format)
     timestamp: string;              // "2024-01-15T14:32:01.123Z" or "1705329121123"
     
@@ -26,7 +26,7 @@ type RawLidarReading = {
     gpsQuality?: string;            // "4" (quality indicator 0-9)
   };
 
-  type CleanLidarPoint = {
+ export type CleanLidarPoint = {
     timestamp: Date;                // Parsed Date object
     
     location: {
@@ -52,5 +52,33 @@ type RawLidarReading = {
     metadata: {
       returnNumber: number;         // Default 1 if missing
       gpsQuality: number;           // 0-9, default 0 if missing
+    };
+  };
+
+  export type TransformOptions = {
+    continueOnError?: boolean;
+    maxErrors?: number;
+    onProgress?: (processed: number, total: number) => void;
+  };
+
+  export type TransformInput = {
+    rawData: RawLidarReading[];
+    options?: TransformOptions;
+  };
+
+  export type TransformError = {
+    index: number;
+    data: RawLidarReading;
+    error: string;
+  };
+
+  export type TransformOutput = {
+    success: CleanLidarPoint[];
+    errors: TransformError[];
+    stats: {
+      total: number;
+      successful: number;
+      failed: number;
+      processingTimeMs: number;
     };
   };
