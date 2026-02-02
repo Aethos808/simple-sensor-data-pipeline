@@ -22,6 +22,10 @@ const eslintConfig = [
   {
     files: ['**/*.ts'],
     languageOptions: {
+      globals: {
+        console: 'readonly',
+        performance: 'readonly',
+      },
       parser: tsParser,
       parserOptions: {
         ecmaVersion: 2022,
